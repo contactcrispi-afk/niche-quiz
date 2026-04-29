@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Kind of Digital Products Should You Be Selling?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #fdf8f6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+.quiz-wrap { background: #fff; border-radius: 20px; padding: 2.5rem 2rem; max-width: 600px; width: 100%; box-shadow: 0 4px 40px rgba(0,0,0,0.07); }
+.screen { display: none; }
+.screen.active { display: block; }
+.progress-bar { height: 3px; background: #f0e8e8; border-radius: 2px; margin-bottom: 2rem; }
+.progress-fill { height: 100%; background: #D4537E; border-radius: 2px; transition: width 0.4s ease; }
+.q-label { font-size: 12px; color: #aaa; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.q-text { font-family: 'Playfair Display', serif; font-size: 22px; color: #1a1a1a; line-height: 1.35; margin-bottom: 1.75rem; font-weight: 400; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid #eee; border-radius: 12px; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: #fff; }
+.opt:hover { border-color: #D4537E; background: #fdf5f8; }
+.opt.selected { border-color: #D4537E; background: #fdf0f4; }
+.opt-letter { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #888; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.opt.selected .opt-letter { background: #D4537E; color: #fff; border-color: #D4537E; }
+.opt-text { font-size: 15px; color: #1a1a1a; line-height: 1.4; padding-top: 3px; }
+.next-btn { margin-top: 1.5rem; width: 100%; padding: 14px; background: #D4537E; color: #fff; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+.next-btn:hover { background: #c04570; }
+.next-btn:disabled { background: #e8d5da; cursor: not-allowed; color: #c4a0aa; }
+.pill { display: inline-block; background: #fdf0f4; color: #993556; font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.25rem; letter-spacing: 0.04em; }
+.intro-title { font-family: 'Playfair Display', serif; font-size: 28px; color: #1a1a1a; line-height: 1.25; margin-bottom: 0.75rem; font-weight: 600; }
+.intro-sub { font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 1.75rem; }
+.result-badge { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 1.25rem; }
+.result-type { font-size: 12px; color: #aaa; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.result-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #1a1a1a; line-height: 1.25; margin-bottom: 0.75rem; font-weight: 600; }
+.result-desc { font-size: 15px; color: #555; line-height: 1.65; margin-bottom: 1rem; }
+.result-products { background: #fdf8f6; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.result-products p { font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.6rem; }
+.product-tag { display: inline-block; background: #fff; border: 1px solid #eee; border-radius: 20px; font-size: 13px; color: #333; padding: 4px 12px; margin: 3px 3px 3px 0; }
+.cta-btn { display: block; width: 100%; padding: 15px; background: #D4537E; color: #fff; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; text-align: center; text-decoration: none; transition: background 0.2s; margin-bottom: 10px; }
+.cta-btn:hover { background: #c04570; }
+.retake-btn { display: block; width: 100%; padding: 12px; background: transparent; color: #888; border: 1px solid #eee; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; text-align: center; transition: background 0.2s; }
+.retake-btn:hover { background: #fdf8f6; }
+.divider { height: 1px; background: #f0f0f0; margin: 1.25rem 0; }
+.cta-note { font-size: 13px; color: #999; text-align: center; line-height: 1.5; margin-bottom: 1rem; }
+@media (max-width: 480px) { .quiz-wrap { padding: 2rem 1.25rem; } .intro-title { font-size: 24px; } .q-text { font-size: 19px; } }
+</style>
+</head>
+<body>
+<div class="quiz-wrap">
+  <div class="screen active" id="intro">
+    <span class="pill">Free quiz for bakers</span>
+    <div class="intro-title">What kind of digital products should YOU be selling?</div>
+    <div class="intro-sub">Answer 6 quick questions and find out exactly which digital products match your baking style — and how to start selling them online.</div>
+    <button class="next-btn" onclick="startQuiz()">Start the quiz</button>
+  </div>
+  <div class="screen" id="quiz">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="q-label" id="q-label">Question 1 of 6</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+    <button class="next-btn" id="next-btn" disabled onclick="nextQuestion()">Continue</button>
+  </div>
+  <div class="screen" id="result">
+    <div id="result-content"></div>
+  </div>
+</div>
+<script>
+const questions = [
+  { text: "When you think about your baking, what feels most natural to share?", options: [ { text: "My exact recipes — people always ask for them", type: "recipe" }, { text: "The techniques behind why things work", type: "method" }, { text: "How I run my cottage bakery and make money from it", type: "coach" }, { text: "All of it — I want to teach the whole process", type: "method" } ] },
+  { text: "If a friend asked you for baking help, what would you most naturally do?", options: [ { text: "Send them my tried-and-true recipe with notes", type: "recipe" }, { text: "Teach them the method so they can figure it out themselves", type: "method" }, { text: "Walk them through how to turn baking into income", type: "coach" }, { text: "Show them everything from scratch", type: "method" } ] },
+  { text: "What do people compliment you on most?", options: [ { text: "\"Your recipes always work perfectly\"", type: "recipe" }, { text: "\"You explain things in a way that finally makes sense\"", type: "method" }, { text: "\"I can't believe you built a business from baking\"", type: "coach" }, { text: "\"You make everything look so easy and achievable\"", type: "method" } ] },
+  { text: "What would excite you most to create?", options: [ { text: "A collection of my best recipes in a beautiful ebook", type: "recipe" }, { text: "A masterclass teaching a specific baking technique", type: "method" }, { text: "A course helping bakers make money without taking orders", type: "coach" }, { text: "A step-by-step guide that takes beginners to advanced", type: "method" } ] },
+  { text: "When you scroll baking content online, what stops you in your tracks?", options: [ { text: "A gorgeous recipe that looks achievable", type: "recipe" }, { text: "Someone breaking down the science of why something works", type: "method" }, { text: "A baker sharing how they replaced their 9-5 with baking income", type: "coach" }, { text: "A transformation — someone going from beginner to confident baker", type: "method" } ] },
+  { text: "What's your biggest goal for your digital products?", options: [ { text: "Passive income from recipes I've already perfected", type: "recipe" }, { text: "Being known as the go-to expert in my baking niche", type: "method" }, { text: "Helping bakers escape the order grind like I did", type: "coach" }, { text: "Building a full online business around my baking knowledge", type: "coach" } ] }
+];
+const results = {
+  recipe: { emoji: "📖", bg: "#fdf0f4", type: "Your result", title: "You're a Recipe Educator", desc: "Your superpower is your collection of recipes that actually work. Bakers don't just want to buy ingredients — they want the exact formula that gets it right every time. Your tested, reliable recipes are a product people will happily pay for. You're sitting on a goldmine and you might not even know it yet.", products: ["Recipe ebooks", "Digital recipe cards", "Themed bundles", "Holiday collections", "Specialty recipe packs"], cta: "Show me how to sell my recipes" },
+  method: { emoji: "🎓", bg: "#eef4fc", type: "Your result", title: "You're a Method Baker", desc: "You don't just bake — you understand WHY things work. That analytical, teaching instinct is exactly what frustrated bakers are searching for online. You can turn your knowledge into courses, guides, and masterclasses that help people finally \"get it.\" Your expertise is worth far more than a single recipe.", products: ["Mini courses", "Technique masterclasses", "Starter guides", "Video tutorials", "Troubleshooting guides"], cta: "Show me how to monetize my method" },
+  coach: { emoji: "🧁", bg: "#eaf3de", type: "Your result", title: "You're a Cottage Bakery Coach", desc: "You've figured out something most bakers haven't — how to actually make money from baking without burning out on custom orders. That journey, that hard-won knowledge, is incredibly valuable to the thousands of bakers who are stuck right where you used to be. You're not just a baker. You're a roadmap.", products: ["Business templates", "Pricing guides", "Income strategy courses", "Done-for-you systems", "Coaching programs"], cta: "Show me how to coach other bakers" }
+};
+let currentQ = 0, scores = { recipe: 0, method: 0, coach: 0 }, selected = null;
+function startQuiz() { document.getElementById('intro').classList.remove('active'); document.getElementById('quiz').classList.add('active'); renderQuestion(); }
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-label').textContent = 'Question ' + (currentQ + 1) + ' of ' + questions.length;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress').style.width = ((currentQ / questions.length) * 100) + '%';
+  const letters = ['A','B','C','D'];
+  document.getElementById('options').innerHTML = q.options.map((o,i) => '<div class="opt" onclick="selectOpt(this,\'' + o.type + '\')"><div class="opt-letter">' + letters[i] + '</div><div class="opt-text">' + o.text + '</div></div>').join('');
+  document.getElementById('next-btn').disabled = true;
+  selected = null;
+}
+function selectOpt(el, type) { document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); selected = type; document.getElementById('next-btn').disabled = false; }
+function nextQuestion() {
+  if (!selected) return;
+  scores[selected]++;
+  currentQ++;
+  if (currentQ < questions.length) { renderQuestion(); } else { showResult(); }
+}
+function showResult() {
+  document.getElementById('progress').style.width = '100%';
+  const top = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  const r = results[top];
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+  document.getElementById('result-content').innerHTML = '<div class="result-badge" style="background:' + r.bg + '">' + r.emoji + '</div><div class="result-type">' + r.type + '</div><div class="result-title">' + r.title + '</div><div class="result-desc">' + r.desc + '</div><div class="result-products"><p>Your best digital products</p>' + r.products.map(p => '<span class="product-tag">' + p + '</span>').join('') + '</div><div class="divider"></div><div class="cta-note">Ready to build your first digital product and start making money from your baking knowledge?</div><a class="cta-btn" href="https://stan.store/NicoleCrispi/p/the-1-course-for-bakers-learning-online-wealth-q8dzha59" target="_blank">' + r.cta + ' →</a><button class="retake-btn" onclick="retake()">Retake the quiz</button>';
+}
+function retake() { currentQ = 0; scores = { recipe: 0, method: 0, coach: 0 }; selected = null; document.getElementById('result').classList.remove('active'); document.getElementById('quiz').classList.add('active'); renderQuestion(); }
+</script>
+</body>
+</html>
